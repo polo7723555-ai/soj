@@ -1,0 +1,31 @@
+{
+  "item_cookie": {
+    "nameKey": "item_cookie",
+    "shape": [
+      [1, 1],
+      [1, 1]
+    ],
+    "category": "food",
+    "maxStack": 10,
+    "defaultCount": 1,
+    "icon": "./img/items/cookie.png",
+    "isEdible": true,
+    "isGiftable": true,
+    "tastes": ["taste_sweet"],
+    "textures": ["texture_soft"],
+    "temperatures": ["temp_room"],
+    "scents": ["scent_fragrant"],
+    "cookingMethods": ["cook_baked"],
+    "forms": ["form_cooked", "form_solid"],
+    "tags": ["trait_comforting", "trait_relaxing"],
+    "onUseEffect": {
+      "blockWhenFullStat": "satiety",
+      "fullMessageKey": "msg_already_full",
+      "statChanges": {
+        "satiety": 10,
+        "stress": -2
+      }
+    }
+  }
+}
+  

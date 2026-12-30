@@ -1,0 +1,15 @@
+{
+  "bases": {
+    "black_tea": { "nameKey": "base_black_tea", "color": "#8b4a2b",
+                   "perServing": { "thirst": 5, "action": 8, "emotions": 4, "stress": -3 } }
+  },
+  "milk": { "color": "#f3e6d0",
+            "perServing": { "thirst": 2, "action": 1, "emotions": 3, "stress": -2 } },
+  "toppings": {
+    "boba": { "nameKey": "dpart_top_boba", "sprite": "./img/drink/topping/boba.png", "frames": 5,
+              "perServing": { "satiety": 3, "stamina": 5, "action": 2, "emotions": 3 } }
+  },
+  "ice":   { "normal": { "sprite": "./img/drink/ice/cubes.png" },
+             "none":   { "sprite": null } },
+  "sugar": { "half": { "perServing": { "emotions": 1, "stress": 1 } } }
+}

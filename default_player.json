@@ -1,0 +1,72 @@
+{
+  "player": {
+    "name": "玩家",
+    "age": 12,
+    "birthday": null,
+    "appearance": {
+      "body": "body.png",
+      "hair_back": "ponytail.png",
+      "arms": "arms.png",
+      "socks": "stop_sliding_socks.png",
+      "shoes": "Stop_slip_boots.png",
+      "panties": "rabbit_pattern_anties.png",
+      "underwear": "vest.png",
+      "pants": "loose_work_pants.png",
+      "top": "medieval_top.png",
+      "jacket": "short_sleeve_lightweight_jacket.png",
+      "necklace": "emerald_necklace.png",
+      "hair_front": "peekaboo_bangs.png",
+      "hat": null
+    },
+    "stats": {
+      "stamina": 200,
+      "maxStamina": 200,
+      "action": 100,
+      "maxAction": 200,
+      "satiety": 50,
+      "maxSatiety": 100,
+      "thirst": 10,
+      "maxThirst": 100,
+      "cleanliness": 100,
+      "maxCleanliness": 100,
+      "emotions": 60,
+      "maxEmotions": 100,
+      "stress": 0,
+      "maxStress": 100
+    },
+    "skills": {
+      "athletics": 0,
+      "swimming": 0,
+      "dancing": 0,
+      "housework": 0,
+      "farming": 0,
+      "labor": 0,
+      "cooking": 0,
+      "music": 0,
+      "earthLore": 0,
+      "fairyForestLore": 0
+    },
+    "heldItem": null
+  },
+  "money": 1000,
+  "currentScene": "nursery_room",
+  "time": {
+    "year": 2050,
+    "season": "春月",
+    "day": 1
+  },
+  "room": {
+    "floor": null,
+    "wall_paper": null,
+    "window": null,
+    "right_curtains": null,
+    "left_curtains": null,
+    "poster": null
+  },
+  "containers": {
+    "drinkBag": ["剩一口的果汁"],
+    "mainBag": ["一小盒牛奶糖"],
+    "wardrobe": [],
+    "storage": []
+  }
+}

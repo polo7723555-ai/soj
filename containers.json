@@ -1,0 +1,12 @@
+{
+  "paper_cup_l": {
+    "nameKey": "cont_paper_cup",
+    "shape": [[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],
+    "maxServings": 4,
+    "price": 40,
+    "backIcon":   "./img/drink/container/paper_cup_l_back.png",
+    "liquidIcon": "./img/drink/container/paper_cup_l_liquid.png",
+    "frontIcon":  "./img/drink/container/paper_cup_l_front.png",
+    "liquidRange": { "top": 0.2, "bottom": 0.04 }
+  }
+}

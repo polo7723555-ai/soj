@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW"> <!--語系-->
+  <head>
+  
+    <meta charset="UTF-8"> <!--編碼系統-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--確認任何裝置上的顯示沒有跑掉-->
+    <link rel="stylesheet" href="styles.css"> <!--連結外部CSS-->
+    <title>星之交界 Junction of Stars</title> <!--網頁標題-->
+    <script src="script.js" defer></script>
+	<link rel="icon" href="./img/favicon.png">
+
+  </head>
+  
+  <body>
+  
+    <!-- 側邊欄 -->
+    <div id="sidebar">
+	  <div class="sidebar_header">
+	    <!-- 縮放鈕 -->
+	    <div class="toggle_btn" onclick="toggleSidebar()" id="toggleBtn">◀
+		</div>
+		<!-- 年度日期 -->
+		<div class="date_time datezoom" id="dateAndTime">2056年 8月 15號 星期五
+		</div>
+		<!-- 角色欄 -->
+		<div class="char_card" id="charCard">
+		    <div class="char_card_back">
+				<div class="card_back_layer floor"></div>
+			    <div class="card_back_layer wall_paper"></div>
+				<div class="card_back_layer sky"></div>
+				<div class="card_back_layer cloud"></div>
+				<div class="card_back_layer effects"></div>
+				<div class="card_back_layer window"></div>
+				<div class="card_back_layer right_curtains"></div>
+				<div class="card_back_layer left_curtains"></div>
+				<div class="card_back_layer poster"></div>
+			</div>
+		
+            <div class="player_character_avatar">		
+		        
+				<div class="player_char_layer body"></div>
+				<div class="player_char_layer hair_back"></div>
+				<div class="player_char_layer arms"></div>
+                <div class="player_char_layer socks"></div>
+                <div class="player_char_layer shoes"></div>
+                <div class="player_char_layer panties"></div>
+				<div class="player_char_layer underwear"></div>
+				<div class="player_char_layer pants"></div>
+				<div class="player_char_layer top"></div>
+				<div class="player_char_layer jacket"></div>
+				<div class="player_char_layer necklace"></div>
+				<div class="player_char_layer hair-front"></div>
+                <div class="player_char_layer mouth"></div>
+                <div class="player_char_layer eyes"></div>
+				<div class="player_char_layer reflection"></div>
+                
+			</div>
+			
+			
+
+		</div>
+		<!-- 金錢 & 時間 -->				
+		<div class="time_money">
+			<div class="money_" id="money">$ 1000</div>
+			<div class="time_" id="time">08:00</div>
+		</div>
+      </div>
+	  
+	  <div class="sidebar_scroll_content">
+	        <div class="status_drink_wrapper">
+		        <!-- 狀態欄 -->
+		        <div class="status_item" id="statusBar">
+	        	    <div class="status-label">
+                        <span data-i18n="stamina">體力</span>
+                        <span id="stamina-text">200 / 200</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="stamina-fill" class="bar-fill"></div>
+                    </div>
+        		    <div class="status-label">
+                        <span data-i18n="action">行動</span>
+                        <span id="action-text">75 / 100</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="action-fill" class="bar-fill"></div>
+                    </div>
+        			<div class="status-label">
+                        <span data-i18n="satiety">飽食</span>
+                        <span id="satiety-text">75 / 100</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="satiety-fill" class="bar-fill"></div>
+                    </div>
+        			<div class="status-label">
+                        <span data-i18n="thirst">口渴</span>
+                        <span id="thirst-text">75 / 100</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="thirst-fill" class="bar-fill"></div>
+                    </div>
+         			<div class="status-label">
+                        <span data-i18n="cleanliness">整潔</span>
+                        <span id="cleanliness-text">75 / 100</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="cleanliness-fill" class="bar-fill"></div>
+                    </div>
+        			<div class="status-label">
+                        <span data-i18n="emotions">情緒</span>
+                        <span id="emotions-text">75 / 100</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="emotions-fill" class="bar-fill"></div>
+                    </div>
+        			<div class="status-label">
+                        <span data-i18n="stress">壓力</span>
+                        <span id="stress-text">75 / 100</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div id="stress-fill" class="bar-fill"></div>
+                    </div>
+        		</div>
+		
+		        <!-- 飲料欄 -->
+		        <div class="drinkbag_bg_grid" id="drinkBag">
+                    
+		        </div>
+            </div>
+		<div class="starve_icon" id="satietyMinIcon" title="飽食">
+		    <span class="icon-liquid-fill"></span>
+            <span class="icon-emoji">🍗</span>
+		</div>
+		<div class="thirst_icon" id="thirstMinIcon" title="水份">
+		    <span class="icon-liquid-fill"></span>
+            <span class="icon-emoji">💧</span>
+		</div>
+		<div class="mood_icon" id="moodMinIcon" title="心情">
+		    <span class="icon-liquid-fill"></span>
+            <span class="icon-emoji">😊</span>
+		</div>
+		<div class="drink_minimized_icon" id="drinkMinIcon" onclick="toggleDrinkbar()">
+		    <div class="drink_icon">🥤</div>
+		</div> 
+
+		<!-- 背包 -->
+		<div class="mianbag_bg_grid" id="mainBag">						
+		</div>
+        <div class="handbag_minimized_icon" id="handbagMinIcon" onclick="toggleHandbag()">
+		    <div class="handbag_icon">👜</div>
+		</div>		
+		
+		<!-- 按鈕群 -->
+		<div class="btngroup" id="btnGroup">
+		    <button class="btn" id="codexbtn" data-i18n="codex" onclick="openModal('codex')">圖鑑</button>
+			<button class="btn" id="diarybtn" data-i18n="diary" onclick="openModal('diary')">日記</button>
+			<button class="btn" id="settingbtn" data-i18n="setting" onclick="openModal('setting')">設定</button>
+			<button class="btn" id="savebtn" data-i18n="save" onclick="openModal('save')">存檔</button>
+		</div>
+        <!-- 提示 -->
+		<div class="game_tips" id="gameTips">
+		    小提示：123456
+		</div>
+	  </div>				
+
+	</div>
+	<!-- 故事/互動文字區 -->
+	<div class="main_content_box" id="mainContentBox">
+	    <div class="story_box" id="storyBox">
+		    <h1 class="position_title" id="positionTitle">育幼院 ‧ 房間</h1>
+		    <p class="story_text" id="storyText">你位在你的房間裡，這裡有一張單人床設置在牆邊。
+			<br>
+			外頭的雨敲擊著窗戶。</p>
+            <nav class="nursery_room_bed" id="nurseryRoomBed">
+			你的床很乾淨
+		        <a href="#" id="goRest">上床睡覺</a>
+	            <a href="#" id="changeClothesRest">換衣服睡覺</a>
+	        </nav>
+	        <nav class="nursery_room_interact" id="nurseryRoomInteract">
+			查看
+		        <a href="#" id="nursery_room_wardrobe">衣櫃</a>
+	            <a href="#" id="nursery_room_mirror">鏡子</a>
+			    <a href="#" id="nursery_room_dwarf">矮櫃</a>
+	        </nav>
+	        <nav class="leave_nursery_room" id="leaveNurseryRoom">
+			前往
+		        <a href="#" id="loc_nursery_bathroom">浴室</a>
+	            <a href="#" id="loc_nursery_kitchen">廚房</a>
+			    <a href="#" id="loc_nursery_mainhall">大廳</a>
+			    <a href="#" id="leave_nursery">離開育幼院</a>
+				<a href="#" id="putCookie" class="action-link floating-ui-keep-open" onclick="getCookie()">拿一個餅乾放到背包</a>
+				<a href="#" id="addBobaTea" class="action-link floating-ui-keep-open" onclick="getLargeBobaTea()">一杯珍珠奶茶</a>
+	        </nav>			
+		</div>
+   	</div>
+	<!-- 背景天氣 -->
+	<div id="weatherSystem">
+        <div class="weather-bg"></div>
+        <div class="rain-layer layer1"></div>
+        <div class="rain-layer layer2"></div>
+    </div>
+	<!-- 彈窗 -->
+	<div class="modal_overlay" id="modalOverlay">
+        <div class="modal_box" id="genericModal">
+        <!-- 第一層：底層（固定大小） -->
+            <!-- 第二層：標題層（只留標題與關閉鈕） -->
+            <div class="modal_header">
+                <h2 id="genericTitle">標題</h2>
+                <button type="button" class="modal_box_close_btn" onclick="modalBoxClose()">X</button>
+            </div>
+            <!-- 第三層：內容層 -->
+            <div class="modal_inner" id="genericContent"></div>
+  </div>
+
+  <div class="room_modal" id="roomModal">
+    <div class="modal_header">
+      <h2>房間</h2>
+      <button type="button" class="modal_box_close_btn" onclick="modalBoxClose()">X</button>
+    </div>
+    <div class="modal_inner" id="roomContent"></div>
+  </div>
+</div>
+  </body>
+</html>

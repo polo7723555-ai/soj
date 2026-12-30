@@ -1,0 +1,910 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background-color: #3b3b3b;
+}
+
+:root {
+  --sidebar-visible-width: 17.725rem; 
+  --modal_box_height: auto;
+}    /* 展開時半透明框的左邊距（側邊欄全寬） */
+
+:root:has(#sidebar.zoomleft) {
+  --sidebar-visible-width: 2.25rem;
+}
+
+
+/* 棋盤格 */
+
+.inventory_bg_grid {
+  background-color: #1a1a1a;
+  position: relative;
+}
+
+.inventory_item_layer{
+	background-color: rgba(0 0 0 0);
+}
+
+/* 格子樣式 */
+.grid_cell {
+  background-color: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}  /* 單個背景格子 */
+
+.grid_cell:hover {
+  background-color: #3f3f3f; /* 格子變亮 */
+  border-color: #666;       /* 邊框變亮 */
+}
+
+
+
+/* 物品作用時 */
+.item-action-menu {
+  background: rgba(30, 30, 30, 0.95);
+  border: 2px solid #555;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  color: #fff;
+  min-width: 100px;
+}
+
+.item-action-menu .menu-title {
+  font-size: 12px;
+  text-align: center;
+  color: #aaa;
+  border-bottom: 1px solid #444;
+  padding-bottom: 4px;
+}
+
+.item-action-menu button {
+  background: #444;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation; /* 優化手機點擊回應速度 */
+}
+
+.item-action-menu button:active {
+  background: #666;
+}
+
+/* 物品元件樣式 */
+.inventory_item {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border-radius: 4px;
+  z-index: 30; /* 確保浮在背景網格線 (.grid-cell) 上方 */
+  user-select: none;
+  cursor: grab;
+}
+
+
+.inventory_item:active { cursor: grabbing; opacity: 0.7; }
+
+.item-count-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+  text-shadow: 1px 1px 2px #000, -1px -1px 2px #000, 1px -1px 2px #000, -1px 1px 2px #000; /* 黑邊字體確保清晰 */
+  pointer-events: none; /* 數字不影響滑鼠拖曳 */
+}  /* 物品右下角數量數字 */
+
+
+/* 側邊欄 */
+#sidebar {
+	box-sizing: border-box;
+	display: flex;
+	flex: 0 0 17.5rem;
+	position: fixed;
+	top: 0; 
+	left: 0;
+    width: 17.75rem;
+	height: 100vh;
+    background-color: #5b5b5b;
+	border-right: 0.125rem solid #dcdcdc;
+	flex-direction: column; 
+    transition: transform 0.3s ease;
+	overflow: hidden;
+	
+}
+
+.sidebar_header {
+  flex-shrink: 0; /* 禁止被擠壓 */
+  background-color: #4a4a4a; /* 設置底色避免滾動內容透出 */
+    z-index: 2;
+}
+
+.sidebar_scroll_content {
+  flex: 1; /* 佔滿剩餘的所有高度 */
+  overflow-y: auto; /* 超出高度時顯示垂直滾動條 */
+  overflow-x: hidden; /* 隱藏水平滾動 */ 
+  -webkit-overflow-scrolling: touch;    /* 讓 iOS 手機滑動更順暢 */
+  z-index: 25;
+}
+
+#sidebar.zoomleft { 
+    transform: translateX(-87%); 
+	--sidebar-visible-width: 2.25rem;
+	}
+
+/* （可選）美化滾動條，讓它更隱密 */
+.sidebar_scroll_content::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar_scroll_content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+
+/* 切換按鈕 */
+.toggle_btn {
+	box-sizing: border-box;
+	display: flex;
+	width: 2.25rem;
+	height: 2.25rem; 
+	background: #4a4a4a; 
+	color: #fff; 
+	border: 0.125rem solid #dcdcdc; 
+	cursor: pointer; 
+	padding: 0;
+	margin-left: 15.5rem; 
+	justify-content: center;
+	align-items: center;
+	}
+
+.toggle_btn:hover { 
+    background: #666; 
+	}
+	
+/* 日期時間 */
+.date_time {
+	box-sizing: border-box;
+	display: flex;
+	width: 15.625rem;
+	height: 2.25rem; 
+	background: #4a4a4a;
+    color: #ececec; 
+	border: 0.125rem solid #dcdcdc; 
+	padding: 0;
+    margin-top: -2.25rem;	
+	margin-left: 0; 
+	justify-content: center;
+	align-items: center;
+}
+
+#sidebar.zoomleft #dateAndTime {
+    box-sizing: border-box;
+	display: flex;
+	width: 2.25rem;
+	height: 19.375rem; 
+	color: #ececec; 
+	background: #4a4a4a;
+	border-bottom: 0.125rem solid #dcdcdc;
+	margin-top: -0.125rem;
+	margin-left: 15.5rem;
+	font-size: 1rem;
+	writing-mode: vertical-rl; 
+    text-orientation: upright; /* 讓數字與英文字母保持正立，不被橫向旋轉 90 度 */
+    letter-spacing: 0px; /*（可選）微調字距與排版 */
+	justify-content: center;
+	align-items: center;
+}
+
+/* 角色欄 */
+.char_card {
+	box-sizing: border-box;
+	display: flex;
+	width: 100%;
+	height: 14.75rem; 
+	background: #4a4a4a;
+	border-bottom: 0.125rem solid #dcdcdc;
+}
+
+#sidebar.zoomleft #charCard {
+  display: none;
+}	
+
+/* 角色欄背景 */
+.char_card_back {
+	box-sizing: border-box;
+	position: absolute;
+	display: flex;
+	width: 100%;
+	height: 260px;
+    transform: scale(1);
+    border-left: 0.125rem solid #dcdcdc;
+	overflow: hidden;
+	image-rendering: pixelated;
+	z-index: 0;
+	}
+
+.card_back_layer{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+	background-size: auto;
+    pointer-events: none;
+}
+
+.wall_paper { z-index: -9; background-image: url('img/char_card/wall_paper/light_orenge.png'); }
+.sky { z-index: -8; background-image: url('img/char_card/sky/overcast.png'); }
+.cloud { z-index: -7; background-image: url('img/char_card/cloud/dark_clouds.png'); }
+.effects { z-index: -6; background-image: url('img/char_card/effects/water_droplets01.png'); animation: cardAnimate 1.3s steps(1) infinite;}
+.window { z-index: -5; background-image: url('img/char_card/window/normal_window.png'); }
+.right_curtains { z-index: -4; background-image: url('img/char_card/layout/curtains/right/gressgreen_right_curtains.png'); }
+.left_curtains { z-index: -3; background-image: url('img/char_card/layout/curtains/left/light_blue_left_curtains.png'); }
+.poster { z-index: -2; background-image: url('img/char_card/layout/poster/blue_poster.png'); }
+.floor { z-index: -1; background-image: url('img/char_card/floor/brown_wood_floor.png'); }
+
+@keyframes cardAnimate {
+  0% {
+    background-image: url('img/char_card/effects/water_droplets01.png');
+  }
+  50% {
+	background-image: url('img/char_card/effects/water_droplets02.png');
+  }
+}
+
+/* 玩家角色 */
+.player_character_avatar {
+	position: relative;
+	display: flex;
+	width: 120px;
+	height: 200px;
+    transform: scale(1);
+    margin: 2.3rem 0.5rem 0.7rem 4.3rem;
+	overflow: hidden;
+	image-rendering: pixelated;
+	z-index: 1;
+}
+
+.player_char_layer {
+	position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+	background-size: auto;
+    pointer-events: none;
+	animation: charAnimate 2.0s steps(1) infinite;
+}
+
+.body { z-index: 2; background-image: url('img/char/body/body.png'); }
+.hair_back { z-index: 3; background-image: url('img/char/hair/back/ponytail.png'); }
+.arms { z-index: 4; background-image: url('img/char/arms/arms.png'); }
+.socks { z-index: 5; background-image: url('img/char/clothes/socks/stop_sliding_socks.png'); }
+.shoes { z-index: 6; background-image: url('img/char/clothes/shoes/Stop_slip_boots.png'); }
+.panties { z-index: 7; background-image: url('img/char/clothes/panties/rabbit_pattern_anties.png'); }
+.underwear { z-index: 8; background-image: url('img/char/clothes/underwear/vest.png'); }
+.pants { z-index: 9; background-image: url('img/char/clothes/pants/loose_work_pants.png'); }
+.top { z-index: 10; background-image: url('img/char/clothes/top/medieval_top.png'); }
+.jacket { z-index: 11; background-image: url('img/char/clothes/jacket/short_sleeve_lightweight_jacket.png'); }
+.necklace { z-index: 12; background-image: url('img/char/clothes/accessories/necklace/emerald_necklace.png'); }
+.hair-front { z-index: 13; background-image: url('img/char/hair/front/peekaboo_bangs.png'); }
+.mouth { z-index: 14; background-image: url('img/char/face/mouth/smile.png'); }
+.eyes { z-index: 15; background-image: url('img/char/face/eyes/normal_eyes.png'); }
+.reflection { z-index: 16; background-image: url('img/char/face/reflection/flushed.png'); }
+
+@keyframes charAnimate {
+  0% {
+    background-position: 0px 0px; /* 第 1 幀（左邊動作） */
+  }
+  50% {
+    background-position: -120px 0px; /* 第 2 幀（右邊動作，偏移一個影格寬度） */
+  }
+}
+
+/* 金錢 & 時間 */
+.time_money {
+	display: flex;
+    flex-direction: row;
+	background: #989898;
+	height: 1.5rem;
+}
+
+.money_,.time_ {
+	margin: auto;
+}
+
+#sidebar.zoomleft .time_money {display: none;}
+
+/* 狀態欄 & 飲料吧 */
+.status_drink_wrapper {
+	display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 100%; /* 限制最大寬度 */
+	border-left: 0.125rem solid #dcdcdc;
+}
+
+/* 狀態欄 */
+.status_item {
+	box-sizing: border-box;
+	display: flex;
+	width: 7.5rem;
+	height: 15rem;
+	margin: 0;
+	padding: 0;
+	
+	background: #4a4a4a;
+    flex-direction: column; /* 上下排列：上方文字、下方長條 */
+}
+
+.status-label {
+	width: 7.7rem;
+	display: flex;
+	font-size: 0.875rem;
+	color: #ececec;
+    margin: 0.225rem 0 0.1rem 0;
+	justify-content: space-around;
+	align-items: center;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(20, 20, 20, 0.4);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%; /* 初始 100% */
+  background-color: #4caf50; /* 預設綠色 */
+
+  /* 🌟 關鍵：當 JS 修改 width 或 background-color 時會有 0.3 秒平滑動畫 */
+  transition: width 0.3s ease, background-color 0.3s ease; 
+}
+
+#sidebar.zoomleft #statusBar{
+	display: none;	
+}
+
+.starve_icon,
+.thirst_icon,
+.mood_icon {
+  display: none;
+}
+
+#sidebar.zoomleft .starve_icon,
+#sidebar.zoomleft .thirst_icon,
+#sidebar.zoomleft .mood_icon {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden; /* 關鍵：讓水位高度變化時由上往下裁剪 */
+  display: flex;
+  width: 2.25rem;
+  height: 2.875rem;
+  background-color: #383838; /* 空白底色 */
+  border: 2px solid #dcdcdc;
+  margin-top: -0.125rem;
+  margin-left: 15.5rem;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+/* 下層：水位（和飲料液體層一樣靠底對齊，用 height 控制百分比） */
+#sidebar.zoomleft .icon-liquid-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2ecc71;
+  transition: height 0.3s ease, background-color 0.25s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 上層：Emoji 保持完整不被裁切 */
+#sidebar.zoomleft .icon-emoji {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+/* 飲料欄 */
+#sidebar.zoomleft .drinkbag_bg_grid {
+  display: none !important; /* 強制隱藏大杯子 *//* 隱藏原本的大杯子、大飲料圖片 */
+}
+
+#sidebar.zoomleft .drink_minimized_icon {
+    box-sizing: border-box;
+	display: flex;
+	width: 2.25rem;
+	height: 2.875rem; 
+	background: #4a4a4a;
+	border: 2px solid #dcdcdc;
+    margin-top: -0.125rem;	
+	margin-left: 15.5rem;
+	align-items: center;
+    justify-content: center;
+    z-index: 3;
+    cursor: pointer;
+}  /* 顯示最小化符號 */
+
+#sidebar.zoomleft .drink_icon {
+  display: block;
+  font-size: 1.375rem;  /* 符號大小 */
+  line-height: 1;
+  pointer-events: none; /* 符號本身不要擋住容器的點擊 */
+}
+
+.drink_icon {
+	  display: none;
+}
+
+#drinkBag.active {
+  display: grid !important;
+  position: fixed;
+  margin-left: 2.5rem;   
+  top: 17.275rem;  
+  border: 0.125rem solid #dcdcdc;
+  z-index: 999;
+}  /* 當點擊圖示加上 active 時，強行顯示並浮動在 Icon 旁邊 */
+
+#drinkBag {
+  flex-shrink: 0; /* 禁止被擠壓或撐大 */
+  box-sizing: content-box;
+  margin: 0 auto; /* 居中 */
+  width: 10rem;
+  height: 15rem;
+}
+
+
+/* 主背包 */
+#sidebar.zoomleft .mianbag_bg_grid {
+	display: none !important;	
+}
+
+#sidebar.zoomleft .handbag_minimized_icon {
+    box-sizing: border-box;
+	display: flex;
+	width: 2.25rem;
+	height: 2.875rem; 
+	background: #4a4a4a;
+	border: 0.125rem solid #dcdcdc;
+    margin-top: -0.125rem;	
+	margin-left: 15.5rem;
+	align-items: center;
+    justify-content: center;
+    z-index: 3;
+    cursor: pointer;
+}
+
+#sidebar.zoomleft .handbag_icon {
+  display: block;
+  font-size: 1.375rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.handbag_icon {
+	  display: none;
+}
+
+#mainBag.active {
+  display: grid !important;
+  position: fixed;
+  left: 2.5rem;  
+  top: 22.775rem;  
+  border: 0.125rem solid #dcdcdc;
+  z-index: 999;
+}
+
+#mainBag {	
+	border: 0.125rem solid #dcdcdc;
+	margin-top: -0.125rem;
+	display: grid;
+    position: relative;
+}
+
+/*物品高亮*/
+.grid_cell.preview-valid {
+  background-color: rgba(46, 204, 113, 0.35);
+  box-shadow: inset 0 0 0 2px #2ecc71;
+}
+
+.grid_cell.preview-invalid {
+  background-color: rgba(231, 76, 60, 0.35);
+  box-shadow: inset 0 0 0 2px #e74c3c;
+}
+
+
+/* 按鈕群 */
+.btngroup {
+	box-sizing: border-box;
+	display: grid;	
+	width: 100%;
+	background: gray;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 0px;
+	margin-top: -0.125rem;
+}
+
+.btn {
+	appearance: none;
+	width: 100%;
+	height: 3.5rem;
+	background: #6a6a6a;
+	border: #989898 solid 2px;
+	box-shadow: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+    cursor: pointer;
+	background: gray;
+	border: #dcdcdc solid 0.125rem;
+}
+
+#sidebar.zoomleft #btnGroup {
+	display: none;	
+}
+
+.game_tips {
+	margin: 0.8rem 0.5rem 0.5rem 1.3rem;
+	font-size: 1.1rem;
+	color: #ea8622;
+}
+
+
+
+/*故事區*/
+
+.main_content_box {
+	position: fixed;
+	top: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+	left: 1rem;
+	background: rgba(50, 50, 50, 0.97);
+	border-radius: 3px;
+    box-shadow: 0 0 1px 10px rgba(70, 70, 70, 0.5);
+	z-index: -1; 
+	margin-left: 2rem;
+
+}
+
+.story_box {
+	box-sizing: border-box;
+	display: flex;
+	width: 100%;
+	max-width: 600px;
+	height: 100%;
+	flex-direction: column;
+    justify-content: flex-start; 
+	background: rgba(50, 50, 50, 0);
+	border-radius: 3px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 1.5rem;
+	margin: auto;
+} 
+
+.position_title {
+	display: flex;
+	font-size: 1.6rem;
+	color: #ccc;
+}
+
+.story_text {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	font-size: 1.05rem;
+	margin-top: 1rem;
+	color: #ccc;
+	line-height: 1.7;
+	letter-spacing: 0.05em;
+	text-align: left;
+}
+
+nav {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	font-size: 1.1rem;
+	margin-top: 1rem;
+	color: #ccc;
+	line-height: 1.8;
+	letter-spacing: 0.05em;
+	text-align: left;
+}
+
+nav a,nav a:visited,nav a:active {
+	text-decoration: none;
+	color: #4488cb;
+}
+
+nav a:hover {
+	text-decoration: underline;
+	color: #8592cc;
+}
+
+
+/* 背景動態 */
+
+#weatherSystem {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;          /* 確保永遠在所有 UI 與側邊欄下方 */
+  pointer-events: none; /* 穿透點擊，不干擾 mouse 事件 */
+  overflow: hidden;
+}  /* 天氣系統總容器：固定滿版，並壓在最底層 */
+
+#weatherSystem .weather-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url('img/background/cloudy.png');    
+  background-repeat: repeat-x;  /* 只在 X 軸（水平方向）重複平鋪 */
+  background-size: auto 100%;  /* 指定寬度為 auto 維持原寬不拉伸，高度 100% 貼滿容器 */
+  background-position: top center;    /* 對齊位置（例如：靠上或靠中） */
+  filter: blur(3px);
+}  /* 底圖背景 */
+
+#weatherSystem .rain-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: auto;
+  mix-blend-mode: screen;
+  z-index: 2;
+  pointer-events: none;
+
+  /* 0.2s 表示 0.2 秒切換一次，steps(1) 確保中間沒有過渡，直接硬切換 */
+  animation: rainSwitch 1.0s steps(1) infinite;  /* 使用自訂的切換動畫 */
+}   /* 雨滴層 */
+
+@keyframes rainSwitch {
+  0% {
+    background-image: url('img/weather/rain/rain01.png');
+	filter: blur(0.5px);
+    transform: scale(2) rotate(30deg);
+	background-position: 16px 32px;
+  }
+  10% {
+	background-image: url('img/weather/rain/rain02.png');
+	filter: blur(0.5px);
+    transform: scale(2) rotate(30deg);
+	background-position: 32px 16px;
+  }
+  20% {
+    background-image: url('img/weather/rain/rain01.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 0px 0px;
+  }
+  30% {
+	 background-image: url('img/weather/rain/rain02.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 12px 24px;
+  }
+  40% {
+    background-image: url('img/weather/rain/rain01.png');
+	filter: blur(0.5px);
+    transform: scale(2) rotate(30deg);
+	background-position: 12px 24px;
+  }
+  50% {
+	 background-image: url('img/weather/rain/rain02.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 0px 0px;
+  }
+  60% {
+    background-image: url('img/weather/rain/rain01.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 8px 16px;
+}
+  70% {
+    background-image: url('img/weather/rain/rain02.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 4px 12px;
+}
+  80% {
+    background-image: url('img/weather/rain/rain01.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 0px 0px;
+}
+  90% {
+    background-image: url('img/weather/rain/rain02.png');
+    filter: blur(0.5px);
+	transform: scale(2) rotate(30deg);
+	background-position: 16px 8px;
+}  /* 影格切換邏輯：在 0% 和 50% 時替換背景圖 */
+}
+
+
+/* 彈窗設定 */
+.modal_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal_overlay.active {
+  display: flex;
+}
+
+#genericModal,
+#roomModal {
+  display: none;
+}
+
+#genericModal.active,
+#roomModal.active {
+  display: flex;
+}
+
+/* 第一層：固定大小底層 */
+.modal_box,
+.room_modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 80%;
+  max-width: 900px;
+  height: 85vh;
+  background: #232323;
+  border: 2px solid #dcdcdc;
+  border-radius: 4px;
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+  overflow: hidden;
+}
+
+/* 第二層：標題層（只留標題，不塞內容） */
+.modal_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.modal_header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* 第三層：內容層（自動填滿剩餘空間並產生捲動軸） */
+.modal_inner {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 0.75rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.modal_box_close_btn {
+  display: flex;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: #6a6a6a;
+  border: 2px solid #989898;
+  border-radius: 4px;
+  color: #fff;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.modal_box_close_btn:hover {
+  background: gray;
+  border-color: #dcdcdc;
+}
+
+/* 存檔列表：改為 flex-start，由上往下排列，不留奇怪的置中空白 */
+.save_slots_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.4rem;
+  width: 100%;
+  padding-right: 0.25rem;
+  box-sizing: border-box;
+}
+
+.slot-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+}
+
+.under_slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-sizing: border-box;
+}
+
+.under_slot textarea {
+  width: 100%;
+  min-height: 5rem;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

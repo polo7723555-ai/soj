@@ -1,0 +1,103 @@
+{
+	
+  "stamina": "體力",
+  "action": "行動",
+  "satiety": "飽食",
+  "thirst": "水份",
+  "cleanliness": "整潔",
+  "emotions": "心情",
+  "stress": "壓力",
+
+	"codex": "圖鑑",
+	"diary": "日記",
+	"setting": "設定",
+	"save": "存檔",
+	
+	
+	
+	
+	
+	
+  "area_nefycrott":	"妖精之森《涅菲克羅特》",
+  "area_junction": "交界之地《迦珂希詠》",
+  "area_earth":	"地球",
+	
+  "loc_jun_nursery": "育幼院《靜夜》",
+  "loc_jun_nursery_room": "房間",
+  "loc_jun_nursery_bathroom": "浴室",
+  "loc_jun_nursery_mainhall": "大廳",
+  "loc_jun_nursery_garden": "花圃",
+	
+  
+	
+	
+	
+	
+  "season_spring": "春",
+  "season_summer": "夏",
+  "season_autumn": "秋",
+  "season_winter": "冬",
+
+
+  "item_cookie": "小餅乾",
+  "item_bobatea": "珍珠奶茶",
+
+  "item_large_boba_tea": "特大杯珍珠奶茶",
+  "msg_not_thirsty": "你現在一點都不渴！",
+
+
+
+
+  "taste_sour": "酸",
+  "taste_sweet": "甜",
+  "taste_bitter": "苦",
+  "taste_spicy": "辣",
+  "taste_salty": "鹹",
+	
+  "texture_hard": "硬",
+  "texture_crispy": "脆",
+  "texture_chewy": "有嚼勁",
+  "texture_soft": "軟",
+  "texture_bouncy": "Q彈",
+  "texture_fluffy": "鬆軟",
+  "texture_gooey": "黏糊",
+  "texture_sticky": "黏稠",
+  "texture_tough": "韌",
+  "texture_dry_choking": "難吞嚥",
+	
+  "temp_icy": "冰涼",
+  "temp_cool": "涼",
+  "temp_room": "常溫",
+  "temp_warm": "溫",
+  "temp_hot": "熱",
+	
+  "scent_pungent": "辛辣",
+  "scent_spiced": "香辣",
+  "scent_cloying": "甜膩",
+  "scent_refreshing": "清爽",
+  "scent_peculiar": "特殊",
+  "scent_tangy": "酸楚",
+  "scent_fragrant":	"香氣",
+	
+  "cook_pan_fried": "煎",
+  "cook_stir_fried": "炒",
+  "cook_boiled": "煮",
+  "cook_deep_fried": "炸",
+  "cook_salt_pepper_fried": "鹹酥",
+  "cook_steamed": "蒸",
+  "cook_baked": "烘",
+  "cook_roasted": "烤",
+  "cook_chilled_set": "冷凝",
+  "cook_torched": "炙燒",
+  "cook_pickled": "醃漬",
+  "cook_sous_vide": "舒肥",
+	
+  "form_solid": "固體",
+  "form_fluid": "流體",
+  "form_liquid": "液體",
+  "form_raw": "生食",
+  "form_cooked": "熟食",
+  "form_half_cooked": "半生熟",
+  "form_powder": "粉末"
+
+}
